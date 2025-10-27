@@ -1,0 +1,106 @@
+        <!--NEWS start-->
+        <section class="news-section container py-5">
+            <h2 class="text-center mb-5">NEWS</h2>
+            <div class="row g-4">
+
+                <!-- 卡片 1 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card news-card h-100">
+                    <img src="img/1.jpeg" class="card-img-top" alt="News 1">
+                    <div class="card-body">
+                    <h5 class="card-title">
+                        <a class="news-link" href="news1.html">【SOLES GAUFRETTE】ブランドクローズのお知らせ</a>
+                    </h5>
+                    <div class="news-meta">
+                        <span>2023.02.07</span><span class="news-arrow">→</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card news-card h-100">
+                    <img src="img/2.jpeg" class="card-img-top" alt="News 2">
+                    <div class="card-body">
+                    <h5 class="card-title">
+                        <a class="news-link" href="news2.html">【SOLES GAUFRETTE 東京ギフト店】クローズのお知らせ</a>
+                    </h5>
+                    <div class="news-meta">
+                        <span>2022.09.12</span><span class="news-arrow">→</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card news-card h-100">
+                    <img src="img/3.JPG" class="card-img-top" alt="News 3">
+                    <div class="card-body">
+                    <h5 class="card-title">
+                        <a class="news-link" href="news3.html">BAKE INC. ブランド複合型ショップオープン</a>
+                    </h5>
+                    <div class="news-meta">
+                        <span>2022.05.02</span><span class="news-arrow">→</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- 卡片 4 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                <div class="card news-card h-100">
+                    <img src="img/4.JPG" class="card-img-top" alt="News 4">
+                    <div class="card-body">
+                    <h5 class="card-title">
+                        <a class="news-link" href="news4.html">年末年始の営業時間変更について</a>
+                    </h5>
+                    <div class="news-meta">
+                        <span>2021.12.29</span><span class="news-arrow">→</span>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+            </div>
+        </section>
+        <!--NEWS end-->
+==============================================
+/*===========cardwall start==============*/
+.news-card {
+  overflow: hidden;          /* 防止放大時溢出 */
+  border-radius: 8px;
+  transition: transform .3s ease;
+}
+
+.news-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;      /* ✅ 保持比例 */
+  object-fit: cover;
+  transition: transform .3s ease;  /* ✅ 加動畫 */
+}
+
+/* 滑鼠移入時，卡片整體微微放大 */
+.news-card:hover {
+  transform: scale(1.05);
+}
+
+/* 圖片同步放大一點 */
+.news-card:hover img {
+  transform: scale(1.1);
+}
+
+/* 文字 hover 底線效果 */
+.news-card .card-title a {
+  text-decoration: none;
+  color: #2A2B40;
+  transition: border-bottom .2s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.news-card .card-title a:hover {
+  border-bottom: 2px solid #2A2B40;  /* ✅ hover 出現底線 */
+}
+
+/*===========cardwall end==============*/

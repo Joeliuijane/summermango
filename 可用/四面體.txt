@@ -1,0 +1,140 @@
+ <!--4面體  start-->
+        <section class="container py-5">
+            <h2 class="qc-title text-center mb-2">NEWS · 3D 四面體</h2>
+
+            <div class="quadcarousel" aria-live="polite">
+                <div class="qc-stage">
+                    <article class="qc-face">
+                        <img src="img/1.jpeg" alt="">
+                        <h5><a href="page1.html">標題一</a></h5><p>2025.07.01</p>
+                    </article>
+
+                    <article class="qc-face">
+                        <img src="img/2.jpeg" alt="">
+                        <h5><a href="page2.html">標題二</a></h5><p>2025.06.18</p>
+                    </article>
+
+                    <article class="qc-face">
+                        <img src="img/3.JPG" alt="">
+                        <h5><a href="page3.html">標題三</a></h5><p>2025.05.02</p>
+                    </article>
+
+                    <article class="qc-face">
+                        <img src="img/4.JPG" alt="">
+                        <h5><a href="page4.html">標題四</a></h5><p>2025.03.26</p>
+                    </article>
+                </div>
+
+                <button class="qc-nav qc-prev" aria-label="Previous">‹</button>
+                <button class="qc-nav qc-next" aria-label="Next">›</button>
+            </div>
+        </section>
+
+        <!--4面體  end-->
+================================================/*=============4 side start=====================*/
+:root{
+  --faces: 4;
+  --deg: calc(360deg/var(--faces));
+  --w: min(80vw, 600px);          /* 放大寬度 */
+  --h: clamp(320px, 55vw, 420px); /* 放大高度 */
+  --radius: calc(var(--w)/2.2);  /* 或 /2.4，看視覺調 */
+   /* 半徑加大一點 */
+  --ink: #2A2B40;
+  --sub: #7B7E98;
+  --shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+.quadcarousel{
+  position:relative;
+  perspective: 1200px;
+  height: calc(var(--h) + 60px);
+}
+
+.qc-stage{
+  position:absolute; inset:0;
+  display:grid; place-items:center;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.qc-face{
+  position:absolute;
+  width: var(--w); height: var(--h);
+  background:rgba(255, 255, 255, 0.6);
+  border-radius:16px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px 16px;
+  color: var(--ink);
+  display:grid; grid-template-rows: auto 1fr auto;
+  overflow:hidden;
+  backface-visibility: hidden;
+}
+.qc-face img{
+  width:100%; aspect-ratio: 16/9; object-fit:cover;
+  border-radius:12px; display:block;
+  transition: transform .35s ease;
+}
+.qc-face h5{
+  margin:.75rem 0 .25rem; font-size:1.05rem; font-weight:700;
+}
+.qc-face p{ margin:0; color:var(--sub); }
+
+/* 四個面分佈在 Y 軸四周 */
+.qc-face:nth-child(1){ transform: rotateY(calc(0 * var(--deg))) translateZ(var(--radius)); }
+.qc-face:nth-child(2){ transform: rotateY(calc(1 * var(--deg))) translateZ(var(--radius)); }
+.qc-face:nth-child(3){ transform: rotateY(calc(2 * var(--deg))) translateZ(var(--radius)); }
+.qc-face:nth-child(4){ transform: rotateY(calc(3 * var(--deg))) translateZ(var(--radius)); }
+
+.qc-face:hover img{ transform: scale(1.05); }
+
+/* 控制箭頭 */
+.qc-nav{
+  position:absolute; top:50%; translate:0 -50%;
+  width:44px; height:44px; border-radius:50%;
+  border:none; background:#fff; color:#2A2B40;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  font-size:28px; line-height:1; cursor:pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.qc-prev{ left: 8px; } .qc-next{ right: 8px; }
+.qc-nav:hover{ transform:translateY(-2px); background:#f9f9f9; }
+
+/* 區塊隔離一個新的堆疊環境，避免 3D 場景影響外層 */
+.qc-section{ position: relative; isolation: isolate; }
+
+/* 標題放高一層，永遠不被蓋到 */
+.qc-title{ 
+  position: relative; 
+  z-index: 3;
+  margin-bottom: 10vh;   /* 或 5vh / 10vh 視覺微調 */
+  font-family: 'Oswald', sans-serif;/* ✅ 你可以換成喜歡的字體 */
+  font-size: 100px;                      /* ✅ 調整字體大小 */
+  font-weight: 800; 
+}
+/* 舞台本身往下留距，層級低於標題 */
+.quadcarousel{
+  position: relative;
+  perspective: 1200px;
+  height: calc(var(--h) + 60px);
+  margin-top: 16px;  /* ← 舞台與標題的垂直距離 */
+  z-index: 1;
+}
+
+/* 舞台內容再往下偏移一點（避免陰影貼到上緣） */
+.qc-stage{
+  position:absolute; inset:0;
+  top: 10px;          /* ← 想再多就加大 */
+  display:grid; place-items:center;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+/* 預設都不接收點擊，避免被看不見的面擋住 */
+.qc-face{ pointer-events: none; }
+
+/* 只有正面那張能點（含裡面的 <a>） */
+.qc-face.is-front{
+  pointer-events: auto;
+  z-index: 10; /* 確保在最上層 */
+}
+
+/*====================4 side end=====================*/
